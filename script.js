@@ -66,18 +66,24 @@ function renderizarCategoria() {
   const lista = document.getElementById("listaProfessores");
   lista.innerHTML = "";
   professores.forEach((nome) => {
-    const btn = document.createElement("button");
-    btn.className = "card-professor" + (respostas[cat.chave] === nome ? " selecionado" : "");
-    btn.innerHTML = `<span>${nome}</span><span class="marcador"></span>`;
-    btn.addEventListener("click", () => {
-      respostas[cat.chave] = nome;
-      salvarRascunho();
-      document.getElementById("avisoValidacao").classList.remove("visivel");
-      renderizarCategoria();
+  const btn = document.createElement("button");
+  btn.className = "card-professor" + (respostas[cat.chave] === nome ? " selecionado" : "");
+  btn.innerHTML = `<span>${nome}</span><span class="marcador"></span>`;
+
+  btn.addEventListener("click", () => {
+    respostas[cat.chave] = nome;
+    salvarRascunho();
+    document.getElementById("avisoValidacao").classList.remove("visivel");
+    renderizarCategoria();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
     });
-    lista.appendChild(btn);
   });
 
+  lista.appendChild(btn);
+});
   document.getElementById("btnAnterior").disabled = indiceAtual === 0;
   document.getElementById("btnProxima").textContent =
     indiceAtual === categorias.length - 1 ? "Revisar →" : "Próxima →";
