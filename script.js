@@ -91,26 +91,25 @@ function renderizarCategoria() {
 
 function irParaProxima() {
   const cat = categorias[indiceAtual];
+
   if (!respostas[cat.chave]) {
     document.getElementById("avisoValidacao").classList.add("visivel");
     return;
   }
-  if (indiceAtual < categorias.length - 1) {
-  indiceAtual++;
-  renderizarCategoria();
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-}
-function irParaAnterior() {
-  if (indiceAtual > 0) {
-    indiceAtual--;
+  if (indiceAtual < categorias.length - 1) {
+    indiceAtual++;
     renderizarCategoria();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  } else {
+    renderizarRevisao();
+    mostrarTela("revisao");
   }
 }
-
 /* ---------- Revisão ---------- */
 
 function renderizarRevisao() {
