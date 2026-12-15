@@ -96,12 +96,13 @@ function irParaProxima() {
     return;
   }
   if (indiceAtual < categorias.length - 1) {
-    indiceAtual++;
-    renderizarCategoria();
-  } else {
-    renderizarRevisao();
-    mostrarTela("revisao");
-  }
+  indiceAtual++;
+  renderizarCategoria();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 function irParaAnterior() {
   if (indiceAtual > 0) {
