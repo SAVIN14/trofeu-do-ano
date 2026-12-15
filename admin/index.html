@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Painel Administrativo — O Troféu do Ano</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+<div id="faixaDemo" class="faixa-demo" style="display:none;">MODO DEMONSTRAÇÃO — dados fictícios, Supabase não configurado</div>
+
+<!-- LOGIN -->
+<div class="tela-login" id="telaLogin">
+  <div class="caixa-login">
+    <h2>Painel Administrativo</h2>
+    <p>Acesso restrito ao organizador d' "O Troféu do Ano".</p>
+    <div class="campo">
+      <label for="campoEmail">E-mail</label>
+      <input type="email" id="campoEmail" autocomplete="username" />
+    </div>
+    <div class="campo">
+      <label for="campoSenha">Senha</label>
+      <input type="password" id="campoSenha" autocomplete="current-password" />
+    </div>
+    <button class="btn btn-ouro" id="btnEntrar">Entrar</button>
+    <p class="erro-login" id="erroLogin"></p>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div id="painel" style="display:none;">
+  <div class="topo-admin">
+    <div>
+      <div class="eyebrow">PAINEL ADMINISTRATIVO</div>
+      <h1>O Troféu do Ano</h1>
+    </div>
+    <button id="btnSair">Sair</button>
+  </div>
+
+  <div class="abas">
+    <button class="aba ativa" data-secao="visaoGeral">Visão geral</button>
+    <button class="aba" data-secao="resultados">Resultados</button>
+    <button class="aba" data-secao="compartilhar">Compartilhar</button>
+    <button class="aba" data-secao="configuracoes">Configurações</button>
+  </div>
+
+  <div class="container">
+
+    <!-- VISÃO GERAL -->
+    <section class="secao ativa" id="secao-visaoGeral">
+      <div class="grade-cards">
+        <div class="card-metrica"><div class="valor" id="statVotacoes">0</div><div class="rotulo">Votações realizadas</div></div>
+        <div class="card-metrica"><div class="valor" id="statVotos">0</div><div class="rotulo">Votos registrados</div></div>
+        <div class="card-metrica"><div class="valor" id="statCategorias">20</div><div class="rotulo">Categorias</div></div>
+        <div class="card-metrica"><div class="valor" id="statProgresso">0%</div><div class="rotulo">Progresso estimado</div></div>
+      </div>
+
+      <div class="bloco">
+        <h3>Andamento da votação</h3>
+        <p class="sub" id="andamentoTexto">0 de 27 participantes</p>
+        <div class="barra-progresso-admin"><div id="andamentoBarra" style="width:0%"></div></div>
+        <p class="sub" style="margin-top:10px;margin-bottom:0;font-size:0.78rem;">
+          Como o acesso é anônimo, este número é a quantidade de votações registradas — não identifica quais professores já votaram.
+        </p>
+      </div>
+
+      <div class="bloco">
+        <h3>Prévia das categorias</h3>
+        <p class="sub">Vencedor provisório de cada troféu</p>
+        <div id="previaGeral"></div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="secao" id="secao-resultados">
+      <div class="bloco">
+        <select class="filtro" id="filtroCategoria"></select>
+        <div id="resultadoCategoria"></div>
+        <div class="chart-wrap"><canvas id="graficoCategoria"></canvas></div>
+        <div class="linha-botoes">
+          <button class="btn btn-contorno" id="btnAtualizarResultados">Atualizar resultados</button>
+        </div>
+      </div>
+      <div class="bloco">
+        <h3>Exportar</h3>
+        <p class="sub">Relatório sem dados pessoais dos votantes.</p>
+        <div class="linha-botoes">
+          <button class="btn btn-contorno" id="btnExportarCSV">Exportar CSV</button>
+          <button class="btn btn-contorno" id="btnExportarPDF">Exportar PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARTILHAR -->
+    <section class="secao" id="secao-compartilhar">
+      <div class="bloco">
+        <h3>Compartilhar votação</h3>
+        <p class="sub">Aponte a câmera do celular para participar</p>
+        <div id="qrcodeContainer"></div>
+        <div class="link-votacao">
+          <input type="text" id="campoLink" readonly />
+          <button id="btnCopiarLink">Copiar</button>
+        </div>
+        <div class="linha-botoes">
+          <button class="btn btn-ouro" id="btnCompartilhar">Compartilhar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIGURAÇÕES -->
+    <section class="secao" id="secao-configuracoes">
+      <div class="bloco">
+        <h3>Status da votação</h3>
+        <p class="sub">Status atual: <span class="badge-status badge-aberta" id="badgeStatus">Aberta</span></p>
+        <div class="linha-botoes">
+          <button class="btn btn-contorno" id="btnEncerrar">Encerrar votação</button>
+          <button class="btn btn-contorno" id="btnReabrir">Reabrir votação</button>
+        </div>
+      </div>
+      <div class="bloco">
+        <h3>Modo</h3>
+        <p class="sub" id="infoModo">—</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="../assets/config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

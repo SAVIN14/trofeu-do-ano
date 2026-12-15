@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>O Troféu do Ano</title>
+<meta name="description" content="Votação da premiação O Troféu do Ano. Escolha, em cada categoria, o professor que mais combina com a descrição." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="faixaDemo" class="faixa-demo" style="display:none;">MODO DEMONSTRAÇÃO — dados fictícios, não gravados em banco real</div>
+
+<div class="container">
+
+  <!-- ABERTURA -->
+  <section id="tela-abertura" class="tela ativa">
+    <div class="marca"><span class="selo"></span></div>
+    <div class="abertura">
+      <p class="eyebrow">PREMIAÇÃO ENTRE PROFESSORES</p>
+      <h1>O TROFÉU DO ANO<span>vai para…</span></h1>
+      <p class="sub">Uma premiação divertida para celebrar quem faz parte da nossa escola.</p>
+      <p class="sub" style="margin-top:-6px;">Escolha, em cada categoria, o professor que mais combina com a descrição. Vote com carinho, respeito e bom humor.</p>
+      <button class="btn btn-ouro" id="btnComecar" style="margin-top:10px;">Começar votação</button>
+      <p class="rodape-organizador">Organização: Professor Sávio Mendes</p>
+    </div>
+  </section>
+
+  <!-- VOTAÇÃO ENCERRADA -->
+  <section id="tela-encerrada" class="tela">
+    <div class="estado-final">
+      <div class="icone">✕</div>
+      <h2>Votação encerrada</h2>
+      <p>Obrigado pelo carinho! A votação d' "O Troféu do Ano" já foi encerrada pela organização.</p>
+    </div>
+  </section>
+
+  <!-- JÁ VOTOU NESTE DISPOSITIVO -->
+  <section id="tela-ja-votou" class="tela">
+    <div class="estado-final">
+      <div class="icone">✓</div>
+      <h2>Você já votou</h2>
+      <p>Este dispositivo já enviou uma votação. Obrigado por participar d' "O Troféu do Ano"!</p>
+    </div>
+  </section>
+
+  <!-- VOTAÇÃO POR ETAPAS -->
+  <section id="tela-votacao" class="tela" style="min-height:100dvh;">
+    <div class="progresso-topo">
+      <div class="progresso-info">
+        <span><strong id="numAtual">1</strong> de <span id="numTotal">20</span></span>
+        <span id="labelProgresso">0% concluído</span>
+      </div>
+      <div class="barra-progresso"><div id="barraFill" style="width:0%"></div></div>
+    </div>
+
+    <div class="categoria-cabecalho">
+      <h2 id="categoriaTitulo">Troféu Café na Veia</h2>
+      <p id="categoriaDescricao">Para o professor que não vive sem café.</p>
+    </div>
+
+    <div class="lista-professores" id="listaProfessores"></div>
+
+    <p class="aviso-validacao" id="avisoValidacao">Escolha um professor para continuar.</p>
+
+    <div class="navegacao-votacao">
+      <button class="btn btn-contorno" id="btnAnterior">← Anterior</button>
+      <button class="btn btn-ouro" id="btnProxima">Próxima →</button>
+    </div>
+  </section>
+
+  <!-- REVISÃO -->
+  <section id="tela-revisao" class="tela">
+    <div class="categoria-cabecalho" style="padding-top:0;">
+      <p class="eyebrow" style="color:var(--dourado);font-size:0.8rem;font-weight:600;">ANTES DE ENVIAR</p>
+      <h2>Confira sua votação</h2>
+      <p>Revise suas 20 escolhas. Você pode editar qualquer categoria antes de enviar.</p>
+    </div>
+    <div class="lista-revisao" id="listaRevisao"></div>
+    <div class="acoes-revisao">
+      <button class="btn btn-ouro" id="btnEnviar">Enviar votação</button>
+      <button class="btn btn-texto" id="btnVoltarEdicao">Voltar e editar</button>
+    </div>
+  </section>
+
+  <!-- CONFIRMAÇÃO FINAL -->
+  <section id="tela-obrigado" class="tela">
+    <div class="estado-final">
+      <div class="icone">✓</div>
+      <h2>Voto registrado!</h2>
+      <p>Sua votação foi enviada com sucesso. Obrigado por participar d' "O Troféu do Ano" — boa sorte a todos!</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- MODAL CONFIRMAÇÃO DE ENVIO -->
+<div class="modal-fundo" id="modalConfirmar">
+  <div class="modal-caixa">
+    <h3>Tem certeza que deseja enviar sua votação?</h3>
+    <p>Depois do envio, suas escolhas não poderão ser alteradas.</p>
+    <div class="modal-acoes">
+      <button class="btn btn-ouro" id="btnConfirmarEnvio">Confirmar votação</button>
+      <button class="btn btn-contorno" id="btnCancelarEnvio">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
