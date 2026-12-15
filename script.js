@@ -69,11 +69,17 @@ function renderizarCategoria() {
     const btn = document.createElement("button");
     btn.className = "card-professor" + (respostas[cat.chave] === nome ? " selecionado" : "");
     btn.innerHTML = `<span>${nome}</span><span class="marcador"></span>`;
-    btn.addEventListener("click", () => {
-      respostas[cat.chave] = nome;
-      salvarRascunho();
-      document.getElementById("avisoValidacao").classList.remove("visivel");
-      renderizarCategoria();
+   btn.addEventListener("click", () => {
+  respostas[cat.chave] = nome;
+  salvarRascunho();
+  document.getElementById("avisoValidacao").classList.remove("visivel");
+  renderizarCategoria();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
     });
     lista.appendChild(btn);
   });
